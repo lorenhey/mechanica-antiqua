@@ -734,7 +734,7 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
         ctx.strokeRect(cx + 52, 65, 70, 205);
 
         // Interior hueco de la voluta
-        ctx.fillStyle = '#f8fafc';
+        ctx.fillStyle = CAD.COLORS.surface;
         ctx.beginPath();
         ctx.arc(cx, cy, R_fan, 0, Math.PI * 2);
         ctx.fill();

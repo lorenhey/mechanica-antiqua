@@ -4,16 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Máquina de vapor atmosférica de Newcomen — Mechanica Antiqua</title>
+    <script>
+    (function(){try{var s=localStorage.getItem("mechanica-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
+    </script>
     <link rel="stylesheet" href="../style.css">
 </head>
 <body>
     <header class="topbar">
         <a href="../index.html" class="brand">Mechanica Antiqua</a>
-        <nav class="nav">
-            <a href="../index.html">Catálogo</a>
-            <a href="../about.html">Acerca de</a>
-            <a href="https://github.com/lorenhey/mechanica-antiqua" target="_blank" rel="noopener">GitHub</a>
-        </nav>
+        <div class="topbar-right">
+            <nav class="nav">
+                <a href="../index.html">Catálogo</a>
+                <a href="../about.html">Acerca de</a>
+                <a href="https://github.com/lorenhey/mechanica-antiqua" target="_blank" rel="noopener">GitHub</a>
+            </nav>
+            <div class="theme-toggle" role="group" aria-label="Tema visual">
+                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
+                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
+                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            </div>
+        </div>
     </header>
 
     <main>
@@ -329,6 +339,7 @@
         <span>Mechanica Antiqua · CC0 1.0</span>
     </footer>
 
+    <script src="../theme.js"></script>
     <script src="../cad_primitives.js"></script>
     <script src="../renderers_hydraulics.js"></script>
     <script src="../renderers_pumps_steam.js"></script>

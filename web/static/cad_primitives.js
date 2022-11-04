@@ -7,11 +7,15 @@
 window.CAD = (function() {
     'use strict';
 
-    // Paleta cromática técnica calibrada para dibujo mecánico clásico y legible
-    const COLORS = {
+    // Paleta cromática técnica calibrada para dibujo mecánico clásico y legible (claro / oscuro)
+    const THEME_LIGHT = {
         bg: '#ffffff',
         bgSchematic: '#f8fafc',
+        surface: '#f8fafc',
+        terrain: '#e2e8f0',
         gridBlueprint: 'rgba(15, 76, 129, 0.06)',
+        gridMajor: 'rgba(15, 76, 129, 0.11)',
+        frameBorder: 'rgba(15, 23, 42, 0.12)',
         ink: '#0f172a',
         inkDark: '#020617',
         inkSoft: '#475569',
@@ -20,7 +24,76 @@ window.CAD = (function() {
         vectorVel: '#16a34a',
         vectorForce: '#ea580c',
         vectorThrust: '#0284c7',
-        
+        stone: '#e2e8f0',
+        stoneDark: '#64748b',
+        hatchLine: 'rgba(15, 23, 42, 0.35)',
+        captionTop: '#f8fafc',
+        captionBot: '#f1f5f9',
+        captionBorder: '#cbd5e1',
+        captionDot: '#0284c7',
+        captionDotHalo: 'rgba(2, 132, 199, 0.4)',
+        captionTitle: '#0369a1',
+        captionSep: '#94a3b8',
+        captionDesc: '#334155',
+        calloutLine: '#475569',
+        calloutDot: '#0f172a',
+        calloutHalo: 'rgba(15, 23, 42, 0.25)',
+        calloutBg: 'rgba(255, 255, 255, 0.92)',
+        calloutText: '#0f172a',
+        dimBg: 'rgba(255, 255, 255, 0.95)',
+        groundFill: '#e2e8f0',
+        pipeEmpty: '#ffffff',
+        hudBg: 'rgba(15, 23, 42, 0.85)',
+        hudBorder: '#38bdf8'
+    };
+
+    const THEME_DARK = {
+        bg: '#0a0a0a',
+        bgSchematic: '#0d1117',
+        surface: '#141414',
+        terrain: '#1e1e1e',
+        gridBlueprint: 'rgba(124, 179, 232, 0.08)',
+        gridMajor: 'rgba(124, 179, 232, 0.15)',
+        frameBorder: 'rgba(240, 240, 240, 0.16)',
+        ink: '#e5e5e5',
+        inkDark: '#f5f5f5',
+        inkSoft: '#b0b0b0',
+        inkFaint: '#6b7280',
+        centerline: '#f87171',
+        vectorVel: '#4ade80',
+        vectorForce: '#fb923c',
+        vectorThrust: '#38bdf8',
+        stone: '#2a2a2a',
+        stoneDark: '#737373',
+        hatchLine: 'rgba(229, 229, 229, 0.30)',
+        captionTop: '#141414',
+        captionBot: '#0d0d0d',
+        captionBorder: '#2e2e2e',
+        captionDot: '#7cb3e8',
+        captionDotHalo: 'rgba(124, 179, 232, 0.35)',
+        captionTitle: '#7cb3e8',
+        captionSep: '#525252',
+        captionDesc: '#d4d4d4',
+        calloutLine: '#9ca3af',
+        calloutDot: '#f0f0f0',
+        calloutHalo: 'rgba(240, 240, 240, 0.28)',
+        calloutBg: 'rgba(10, 10, 10, 0.90)',
+        calloutText: '#f0f0f0',
+        dimBg: 'rgba(10, 10, 10, 0.92)',
+        groundFill: '#1f1f1f',
+        pipeEmpty: '#18181b',
+        hudBg: 'rgba(18, 18, 18, 0.92)',
+        hudBorder: '#7cb3e8'
+    };
+
+    function isDark() {
+        if (typeof document !== 'undefined' && document.documentElement) {
+            return document.documentElement.getAttribute('data-theme') === 'dark';
+        }
+        return false;
+    }
+
+    const COLORS = Object.assign({
         // Tonos base para metales y maderas
         woodDark: '#452c16',
         woodMid: '#85552b',
@@ -61,12 +134,13 @@ window.CAD = (function() {
         steam: 'rgba(226, 232, 240, 0.55)',
         fireCore: '#fef08a',
         fireMid: '#f97316',
-        fireOuter: '#dc2626',
-        
-        stone: '#e2e8f0',
-        stoneDark: '#64748b',
-        hatchLine: 'rgba(15, 23, 42, 0.35)'
-    };
+        fireOuter: '#dc2626'
+    }, THEME_LIGHT);
+
+    function syncTheme() {
+        Object.assign(COLORS, isDark() ? THEME_DARK : THEME_LIGHT);
+    }
+    syncTheme();
 
     /**
      * Crea un gradiente lineal metálico cilíndrico que otorga volumen 3D inmediato a piezas axiales.
@@ -143,6 +217,7 @@ window.CAD = (function() {
      * Limpieza de lienzo y grilla técnica milimetrada sutil.
      */
     function clearAndGrid(ctx, w, h, title, subtitle, schematic) {
+        syncTheme();
         ctx.save();
         ctx.fillStyle = schematic ? COLORS.bgSchematic : COLORS.bg;
         ctx.fillRect(0, 0, w, h);
@@ -160,7 +235,7 @@ window.CAD = (function() {
         ctx.stroke();
 
         ctx.lineWidth = 0.9;
-        ctx.strokeStyle = 'rgba(15, 76, 129, 0.11)';
+        ctx.strokeStyle = COLORS.gridMajor;
         ctx.beginPath();
         for (let x = 90; x < w; x += 90) {
             ctx.moveTo(x, 0); ctx.lineTo(x, h);
@@ -171,7 +246,7 @@ window.CAD = (function() {
         ctx.stroke();
 
         // Marco técnico perimetral (formato de plano reglamentario)
-        ctx.strokeStyle = 'rgba(15, 23, 42, 0.12)';
+        ctx.strokeStyle = COLORS.frameBorder;
         ctx.lineWidth = 1.2;
         ctx.strokeRect(10, 10, w - 20, h - 20);
 
@@ -188,12 +263,12 @@ window.CAD = (function() {
 
         // Fondo degradado sutil con borde superior definido
         const bgGrad = ctx.createLinearGradient(0, barY, 0, h);
-        bgGrad.addColorStop(0, '#f8fafc');
-        bgGrad.addColorStop(1, '#f1f5f9');
+        bgGrad.addColorStop(0, COLORS.captionTop);
+        bgGrad.addColorStop(1, COLORS.captionBot);
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, barY, w, barH);
 
-        ctx.strokeStyle = '#cbd5e1';
+        ctx.strokeStyle = COLORS.captionBorder;
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.moveTo(0, barY);
@@ -204,11 +279,11 @@ window.CAD = (function() {
         const cy = barY + barH / 2;
 
         // Indicador luminoso de estado activo
-        ctx.fillStyle = '#0284c7';
+        ctx.fillStyle = COLORS.captionDot;
         ctx.beginPath();
         ctx.arc(22, cy, 4.5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = 'rgba(2, 132, 199, 0.4)';
+        ctx.strokeStyle = COLORS.captionDotHalo;
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.arc(22, cy, 7, 0, Math.PI * 2);
@@ -216,20 +291,20 @@ window.CAD = (function() {
 
         // Título de fase en azul técnico destacado
         ctx.font = '700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-        ctx.fillStyle = '#0369a1';
+        ctx.fillStyle = COLORS.captionTitle;
         ctx.textAlign = 'left';
         ctx.fillText(stepTitle, 36, cy);
 
         const titleW = ctx.measureText(stepTitle).width;
 
         // Separador técnico
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = COLORS.captionSep;
         ctx.font = '600 12px sans-serif';
         ctx.fillText(' | ', 40 + titleW, cy);
 
         // Descripción analítica del fenómeno físico
         ctx.font = '400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = COLORS.captionDesc;
         ctx.fillText(stepDesc, 55 + titleW, cy);
 
         ctx.restore();
@@ -254,8 +329,8 @@ window.CAD = (function() {
         const boxW = totalW + padX;
 
         // Caja técnica tipo visor digital translúcido
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-        ctx.strokeStyle = '#38bdf8';
+        ctx.fillStyle = COLORS.hudBg;
+        ctx.strokeStyle = COLORS.hudBorder;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.roundRect(x, y, boxW, boxH, 4);
@@ -296,7 +371,7 @@ window.CAD = (function() {
         const elbowX = clx + (a === 'left' ? -12 : 12);
 
         // Línea directriz fina y precisa
-        ctx.strokeStyle = '#475569';
+        ctx.strokeStyle = COLORS.calloutLine;
         ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.moveTo(tx, ty);
@@ -304,13 +379,13 @@ window.CAD = (function() {
         ctx.lineTo(clx, cly);
         ctx.stroke();
 
-        // Punto de anclaje oscuro con halo concéntrico
-        ctx.fillStyle = '#0f172a';
+        // Punto de anclaje con halo concéntrico
+        ctx.fillStyle = COLORS.calloutDot;
         ctx.beginPath();
         ctx.arc(tx, ty, 3, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = 'rgba(15, 23, 42, 0.25)';
+        ctx.strokeStyle = COLORS.calloutHalo;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(tx, ty, 5.5, 0, Math.PI * 2);
@@ -319,10 +394,10 @@ window.CAD = (function() {
         // Pequeño recuadro fondo de texto para máxima legibilidad
         const textX = clx + (a === 'left' ? 6 : -6);
         const boxX = a === 'left' ? textX - 2 : textX - tw - 2;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.fillStyle = COLORS.calloutBg;
         ctx.fillRect(boxX, cly - 8, tw + 4, 16);
 
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = COLORS.calloutText;
         ctx.textAlign = a;
         ctx.textBaseline = 'middle';
         ctx.fillText(text, textX, cly);
@@ -380,17 +455,24 @@ window.CAD = (function() {
      */
     function drawMasonry(ctx, x, y, w, h) {
         ctx.save();
+        const dark = isDark();
         const stoneGrad = ctx.createLinearGradient(x, y, x + w, y);
-        stoneGrad.addColorStop(0, '#cbd5e1');
-        stoneGrad.addColorStop(0.5, '#e2e8f0');
-        stoneGrad.addColorStop(1, '#94a3b8');
+        if (dark) {
+            stoneGrad.addColorStop(0, '#1f1f1f');
+            stoneGrad.addColorStop(0.5, '#2b2b2b');
+            stoneGrad.addColorStop(1, '#171717');
+        } else {
+            stoneGrad.addColorStop(0, '#cbd5e1');
+            stoneGrad.addColorStop(0.5, '#e2e8f0');
+            stoneGrad.addColorStop(1, '#94a3b8');
+        }
         ctx.fillStyle = stoneGrad;
         ctx.fillRect(x, y, w, h);
 
         ctx.beginPath();
         ctx.rect(x, y, w, h);
         ctx.clip();
-        ctx.strokeStyle = '#64748b';
+        ctx.strokeStyle = dark ? '#525252' : '#64748b';
         ctx.lineWidth = 1.2;
         const rowH = 18;
         const colW = 36;
@@ -420,7 +502,7 @@ window.CAD = (function() {
      * Apoyo a tierra o bancada rígida con rayado técnico inferior.
      */
     function drawGroundSupport(ctx, x, y, w, h, label) {
-        drawHatchRect(ctx, x - w / 2, y, w, h || 14, '#e2e8f0', 7);
+        drawHatchRect(ctx, x - w / 2, y, w, h || 14, COLORS.groundFill, 7);
         if (label) {
             ctx.save();
             ctx.fillStyle = COLORS.inkSoft;
@@ -457,7 +539,7 @@ window.CAD = (function() {
         ctx.stroke();
 
         // Rayado de anclaje inferior
-        drawHatchRect(ctx, x - baseW * 0.8, baseY, baseW * 1.6, 8, '#e2e8f0', 5);
+        drawHatchRect(ctx, x - baseW * 0.8, baseY, baseW * 1.6, 8, COLORS.groundFill, 5);
 
         // Buje exterior de bronce y pasador central
         drawPin(ctx, x, y, rad, label);
@@ -540,7 +622,8 @@ window.CAD = (function() {
         points.forEach((p, idx) => idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
         ctx.stroke();
 
-        const fluidCol = fluidFill || 'rgba(14, 116, 144, 0.75)';
+        const isEmptyFill = (fluidFill === '#ffffff' || fluidFill === '#f8fafc');
+        const fluidCol = isEmptyFill ? COLORS.pipeEmpty : (fluidFill || 'rgba(14, 116, 144, 0.75)');
         ctx.strokeStyle = fluidCol;
         ctx.lineWidth = innerW;
         ctx.beginPath();
@@ -997,10 +1080,17 @@ window.CAD = (function() {
 
         // Sombra de cavidad cilíndrica interior
         const cavGrad = ctx.createLinearGradient(x, y, x + w, y);
-        cavGrad.addColorStop(0.00, 'rgba(15, 23, 42, 0.12)');
-        cavGrad.addColorStop(0.15, 'rgba(255, 255, 255, 0.05)');
-        cavGrad.addColorStop(0.85, 'rgba(255, 255, 255, 0.05)');
-        cavGrad.addColorStop(1.00, 'rgba(15, 23, 42, 0.12)');
+        if (isDark()) {
+            cavGrad.addColorStop(0.00, 'rgba(255, 255, 255, 0.10)');
+            cavGrad.addColorStop(0.18, 'rgba(255, 255, 255, 0.03)');
+            cavGrad.addColorStop(0.82, 'rgba(255, 255, 255, 0.03)');
+            cavGrad.addColorStop(1.00, 'rgba(255, 255, 255, 0.10)');
+        } else {
+            cavGrad.addColorStop(0.00, 'rgba(15, 23, 42, 0.12)');
+            cavGrad.addColorStop(0.15, 'rgba(255, 255, 255, 0.05)');
+            cavGrad.addColorStop(0.85, 'rgba(255, 255, 255, 0.05)');
+            cavGrad.addColorStop(1.00, 'rgba(15, 23, 42, 0.12)');
+        }
         ctx.fillStyle = cavGrad;
         ctx.fillRect(x, y, w, h);
 
@@ -1044,7 +1134,7 @@ window.CAD = (function() {
     function drawPiston(ctx, cx, cy, w, h, schematic) {
         ctx.save();
         if (schematic) {
-            ctx.fillStyle = '#ffffff';
+            ctx.fillStyle = COLORS.bg;
             ctx.strokeStyle = COLORS.ink;
             ctx.lineWidth = 1.8;
             ctx.fillRect(cx - w / 2, cy - h / 2, w, h);
@@ -1307,7 +1397,7 @@ window.CAD = (function() {
             const mx = (px1 + px2) / 2, my = (py1 + py2) / 2;
             ctx.font = '600 11px ui-monospace, monospace';
             const tw = ctx.measureText(label).width + 8;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+            ctx.fillStyle = COLORS.dimBg;
             ctx.fillRect(mx - tw / 2, my - 8, tw, 16);
             ctx.fillStyle = COLORS.ink;
             ctx.textAlign = 'center';
@@ -1364,6 +1454,8 @@ window.CAD = (function() {
 
     return {
         COLORS,
+        isDark,
+        syncTheme,
         createMaterialGradient,
         clearAndGrid,
         drawPhaseCaption,

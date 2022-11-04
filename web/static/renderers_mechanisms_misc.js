@@ -52,7 +52,7 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
         CAD.drawTimberBeam(ctx, 508, frameTop, 508, kin.yB, 10, schematic);
 
         // Hoja dentada de acero
-        ctx.strokeStyle = '#0f172a';
+        ctx.strokeStyle = CAD.COLORS.ink;
         ctx.lineWidth = 6.0;
         ctx.beginPath(); ctx.moveTo(xB, frameTop + 6); ctx.lineTo(xB, kin.yB - 6); ctx.stroke();
 
@@ -120,7 +120,7 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
         ctx.strokeStyle = CAD.COLORS.woodDark; ctx.lineWidth = 3.0;
         ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(tipX, tipY + 45); ctx.stroke();
 
-        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6.5;
+        ctx.strokeStyle = CAD.COLORS.ink; ctx.lineWidth = 6.5;
         ctx.beginPath(); ctx.moveTo(tipX, tipY + 45); ctx.lineTo(tipX, tipY + 215); ctx.stroke();
 
         // Tronco en corte
@@ -168,7 +168,7 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
         CAD.drawGear(ctx, xCam, yCam, 36, 12, -theta * 1.5, 'brass', schematic);
 
         CAD.drawMasonry(ctx, 365, 415, 270, 65);
-        ctx.fillStyle = isTilt ? CAD.COLORS.waterShallow : '#cbd5e1';
+        ctx.fillStyle = isTilt ? CAD.COLORS.waterShallow : CAD.COLORS.stone;
         ctx.fillRect(380, 415, 240, 25);
 
         for (let i = 0; i < 3; i++) {
@@ -317,7 +317,7 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
         ctx.restore();
 
         // Carro portaherramientas móvil
-        CAD.drawHatchRect(ctx, carX - 28, 250, 56, 112, '#ffffff', 10);
+        CAD.drawHatchRect(ctx, carX - 28, 250, 56, 112, CAD.COLORS.surface, 10);
         CAD.drawHatchRect(ctx, carX - 16, 280, 32, 30, CAD.COLORS.brassMid, 5);
         ctx.fillStyle = CAD.COLORS.ink;
         ctx.beginPath(); ctx.moveTo(carX, 214); ctx.lineTo(carX - 7, 250); ctx.lineTo(carX + 7, 250); ctx.closePath(); ctx.fill();
@@ -347,8 +347,8 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
         CAD.drawCenterline(ctx, 175, cy, 625, cy);
         CAD.drawCenterline(ctx, cx, 75, cx, 470);
 
-        CAD.drawHatchRect(ctx, cx - 175, cy - 175, 350, 350, '#f8fafc', 11);
-        ctx.fillStyle = '#ffffff';
+        CAD.drawHatchRect(ctx, cx - 175, cy - 175, 350, 350, CAD.COLORS.surface, 11);
+        ctx.fillStyle = CAD.COLORS.bg;
         ctx.beginPath(); ctx.arc(cx, cy, rOut, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
         CAD.drawGear(ctx, cx, cy, rIn, 24, theta, 'iron', schematic);
@@ -458,7 +458,7 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
 
         // Carro en planta virando en S
         const mapX = 605, mapY = 275;
-        ctx.strokeStyle = '#cbd5e1'; ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = CAD.COLORS.inkFaint; ctx.setLineDash([5, 4]);
         ctx.beginPath(); ctx.arc(mapX, mapY, 100, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
 
         ctx.save(); ctx.translate(mapX, mapY); ctx.rotate(heading);
@@ -538,7 +538,7 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
         CAD.drawTimberBeam(ctx, 455, plateY, 545, plateY, 10, schematic);
         CAD.drawLink(ctx, 500, plateY, 500, 245, 8, 'brass', schematic);
         if (loaded) {
-            ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4;
+            ctx.fillStyle = '#f5f5f5'; ctx.strokeStyle = CAD.COLORS.ink; ctx.lineWidth = 1.4;
             ctx.beginPath();
             ctx.arc(500, plateY - 14, 14, 0, Math.PI);
             ctx.closePath();
@@ -709,7 +709,7 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
             // Dardo sufriendo flexión elástica bajo la fuerza de la espuela
             const flex = Math.sin((cyc / rel) * Math.PI) * 20;
             const dAng = q3 + 0.35;
-            CAD.drawElasticBeam(ctx, xH, yH, xH + 175 * Math.cos(dAng), yH + 175 * Math.sin(dAng), flex, 5.0, '#0f172a');
+            CAD.drawElasticBeam(ctx, xH, yH, xH + 175 * Math.cos(dAng), yH + 175 * Math.sin(dAng), flex, 5.0, CAD.COLORS.ink);
             CAD.drawVector(ctx, xH, yH, -Math.sin(q3) * 65, Math.cos(q3) * 65, CAD.COLORS.vectorVel, 'v_espuela');
         } else {
             // Dardo en vuelo libre tras desprendimiento
@@ -719,7 +719,7 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
             const pitch = Math.atan2(vy, vx);
             if (px < 750 && py < 470) {
                 const tx = px + 115 * Math.cos(pitch), ty = py + 115 * Math.sin(pitch);
-                CAD.drawElasticBeam(ctx, px - 45 * Math.cos(pitch), py - 45 * Math.sin(pitch), tx, ty, Math.sin(tF * 18) * 3, 5.0, '#0f172a');
+                CAD.drawElasticBeam(ctx, px - 45 * Math.cos(pitch), py - 45 * Math.sin(pitch), tx, ty, Math.sin(tF * 18) * 3, 5.0, CAD.COLORS.ink);
                 CAD.drawVector(ctx, tx, ty, vx * 0.22, vy * 0.22, CAD.COLORS.vectorVel, 'v_vuelo (38 m/s)');
             }
         }
@@ -758,7 +758,7 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
         const bend = pull * 34;
         CAD.drawElasticBeam(ctx, 465, 145, 465, 395, bend, 12, CAD.COLORS.woodDark);
 
-        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4;
+        ctx.strokeStyle = CAD.COLORS.ink; ctx.lineWidth = 2.4;
         ctx.beginPath();
         ctx.moveTo(465 - bend * 0.4, 145); ctx.lineTo(stringX, 265); ctx.lineTo(465 - bend * 0.4, 395);
         ctx.stroke();

@@ -32,6 +32,7 @@
             this.createPlot();
 
             this.update();
+            window.addEventListener('mechanica-theme-change', () => this.update());
             this.animate = this.animate.bind(this);
             requestAnimationFrame(this.animate);
         }
@@ -158,23 +159,23 @@
             plotWrapper.className = 'sim-plot-wrap is-hidden';
             plotWrapper.innerHTML = `
                 <div class="sim-plot-legend">
-                    <span><i style="background:#0b4f8c"></i> Posición</span>
-                    <span><i style="background:#15803d"></i> Velocidad</span>
-                    <span><i style="background:#c02626"></i> Aceleración</span>
+                    <span><i style="background:var(--plot-disp)"></i> Posición</span>
+                    <span><i style="background:var(--plot-vel)"></i> Velocidad</span>
+                    <span><i style="background:var(--plot-acc)"></i> Aceleración</span>
                 </div>
                 <svg id="kc-cycle-plot" viewBox="0 0 720 150" preserveAspectRatio="none" class="sim-plot-svg">
-                    <line x1="50" y1="75" x2="690" y2="75" stroke="#d4d4d4" stroke-width="1"/>
-                    <line x1="50" y1="15" x2="50" y2="135" stroke="#d4d4d4" stroke-width="1"/>
-                    <text x="50" y="147" font-family="monospace" font-size="10" fill="#777" text-anchor="middle">0°</text>
-                    <text x="210" y="147" font-family="monospace" font-size="10" fill="#777" text-anchor="middle">90°</text>
-                    <text x="370" y="147" font-family="monospace" font-size="10" fill="#777" text-anchor="middle">180°</text>
-                    <text x="530" y="147" font-family="monospace" font-size="10" fill="#777" text-anchor="middle">270°</text>
-                    <text x="690" y="147" font-family="monospace" font-size="10" fill="#777" text-anchor="middle">360°</text>
-                    <path id="plot-path-disp" fill="none" stroke="#0b4f8c" stroke-width="2"/>
-                    <path id="plot-path-vel" fill="none" stroke="#15803d" stroke-width="1.6" stroke-dasharray="4 3"/>
-                    <path id="plot-path-acc" fill="none" stroke="#c02626" stroke-width="1.6" stroke-dasharray="2 2"/>
-                    <line id="kc-plot-cursor" x1="50" y1="12" x2="50" y2="135" stroke="#111" stroke-width="1.5"/>
-                    <circle id="kc-plot-cursor-point" cx="50" cy="75" r="3" fill="#0b4f8c"/>
+                    <line x1="50" y1="75" x2="690" y2="75" stroke="var(--plot-axis)" stroke-width="1"/>
+                    <line x1="50" y1="15" x2="50" y2="135" stroke="var(--plot-axis)" stroke-width="1"/>
+                    <text x="50" y="147" font-family="monospace" font-size="10" fill="var(--plot-label)" text-anchor="middle">0°</text>
+                    <text x="210" y="147" font-family="monospace" font-size="10" fill="var(--plot-label)" text-anchor="middle">90°</text>
+                    <text x="370" y="147" font-family="monospace" font-size="10" fill="var(--plot-label)" text-anchor="middle">180°</text>
+                    <text x="530" y="147" font-family="monospace" font-size="10" fill="var(--plot-label)" text-anchor="middle">270°</text>
+                    <text x="690" y="147" font-family="monospace" font-size="10" fill="var(--plot-label)" text-anchor="middle">360°</text>
+                    <path id="plot-path-disp" fill="none" stroke="var(--plot-disp)" stroke-width="2"/>
+                    <path id="plot-path-vel" fill="none" stroke="var(--plot-vel)" stroke-width="1.6" stroke-dasharray="4 3"/>
+                    <path id="plot-path-acc" fill="none" stroke="var(--plot-acc)" stroke-width="1.6" stroke-dasharray="2 2"/>
+                    <line id="kc-plot-cursor" x1="50" y1="12" x2="50" y2="135" stroke="var(--plot-cursor)" stroke-width="1.5"/>
+                    <circle id="kc-plot-cursor-point" cx="50" cy="75" r="3" fill="var(--plot-disp)"/>
                 </svg>
             `;
 

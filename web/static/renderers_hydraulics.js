@@ -186,7 +186,7 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
 
         // Cuadrante circular de 12 horas
         CAD.drawMasonry(ctx, 545, 255, 60, 215);
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = CAD.COLORS.surface;
         ctx.strokeStyle = CAD.COLORS.ink;
         ctx.lineWidth = 2.4;
         ctx.beginPath();
@@ -378,7 +378,7 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
         ]);
 
         // Perfil topográfico del valle y puente sifón
-        ctx.fillStyle = '#e2e8f0';
+        ctx.fillStyle = CAD.COLORS.terrain;
         ctx.strokeStyle = CAD.COLORS.ink;
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -521,7 +521,7 @@ window.MACHINE_RENDERERS = window.MACHINE_RENDERERS || {};
         CAD.drawLink(ctx, xSp - 45, 180, xSp - 45, 440, 12, 'iron', schematic);
 
         // Muela solera y volandera
-        CAD.drawHatchRect(ctx, xSp - 125, 195, 160, 26, '#cbd5e1', 9);
+        CAD.drawHatchRect(ctx, xSp - 125, 195, 160, 26, CAD.COLORS.stone, 9);
         ctx.save();
         ctx.translate(xSp - 45, 172);
         const stoneGrad = CAD.createMaterialGradient(ctx, -75, -16, 75, 16, 'steel');

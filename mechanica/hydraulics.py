@@ -1,3 +1,5 @@
+"""Cálculos hidráulicos para bombas, tornillos de Arquímedes, ruedas hidráulicas y acueductos. / Hydraulic calculations for pumps, Archimedes screws, water wheels, and aqueducts."""
+
 import math
 
 def pump_volumetric_flow(cylinder_radius: float, stroke_length: float, rpm: float, efficiency: float = 0.85) -> float:

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Máquina de vapor atmosférica de Newcomen — Corpus computacional de maquinaria histórica / Computational corpus of historical machinery.">
     <title>Máquina de vapor atmosférica de Newcomen — Mechanica Antiqua</title>
     <script>
     (function(){try{var s=localStorage.getItem("mechanica-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
@@ -14,14 +15,18 @@
         <a href="../index.html" class="brand">Mechanica Antiqua</a>
         <div class="topbar-right">
             <nav class="nav">
-                <a href="../index.html">Catálogo</a>
-                <a href="../about.html">Acerca de</a>
+                <a href="../index.html" data-es="Catálogo" data-en="Catalog">Catálogo</a>
+                <a href="../about.html" data-es="Acerca de" data-en="About">Acerca de</a>
                 <a href="https://github.com/lorenhey/mechanica-antiqua" target="_blank" rel="noopener">GitHub</a>
             </nav>
-            <div class="theme-toggle" role="group" aria-label="Tema visual">
-                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
-                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
-                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+                <button type="button" class="lang-btn" data-lang-option="es" aria-pressed="true">ES</button>
+                <button type="button" class="lang-btn" data-lang-option="en" aria-pressed="false">EN</button>
+            </div>
+            <div class="theme-toggle" role="group" aria-label="Tema visual" data-aria-es="Tema visual" data-aria-en="Visual theme">
+                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false" data-es="Claro" data-en="Light">Claro</button>
+                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false" data-es="Oscuro" data-en="Dark">Oscuro</button>
+                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true" data-es="Sistema" data-en="System">Sistema</button>
             </div>
         </div>
     </header>
@@ -35,7 +40,7 @@
         </div>
 
         
-        <section class="sim-stage" aria-label="Simulación cinemática interactiva">
+        <section class="sim-stage" aria-label="Simulación cinemática interactiva" data-aria-es="Simulación cinemática interactiva" data-aria-en="Interactive kinematic simulation">
             <div id="kinematic-workbench"
                  class="kinematic-workbench"
                  data-machine-id="newcomen_newcomen_engine"
@@ -245,17 +250,17 @@
 
         <div class="detail-grid">
             <article class="detail-prose">
-                <h2>Funcionamiento</h2>
+                <h2 data-es="Funcionamiento" data-en="Operation">Funcionamiento</h2>
                 <p>Primera máquina motriz térmica práctica de la historia industrial. El vapor ingresa a baja presión en el cilindro para expulsar el aire; una inyección de agua fría condensa el vapor provocando un vacío parcial que permite a la presión atmosférica descender el pistón y accionar el balancín de la bomba de pozo.</p>
 
-                <h2>Documentación y viabilidad</h2>
+                <h2 data-es="Documentación y viabilidad" data-en="Documentation &amp; Feasibility">Documentación y viabilidad</h2>
                 <p>Alto: abundante documentación técnica contemporánea, planos y ejemplares conservados.</p>
                 
                 <p>Sí, transformó el drenaje minero en toda Europa durante más de medio siglo.</p>
                 
 
                 
-                <h2>Análisis cinemático</h2>
+                <h2 data-es="Análisis cinemático" data-en="Kinematic Analysis">Análisis cinemático</h2>
                 <p><strong>Máquina Atmosférica de Balancín con Cabezas de Arco.</strong> Balancín oscilante acoplado por cadenas flexibles tangenciales a cilindros verticales. Muro portante (tierra), gran balancín con cabezas de arco, cadena motriz de pistón, cadena de bomba.</p>
                 
                 <p class="math-line">
@@ -281,13 +286,13 @@
                     <tbody>
                         
                         <tr>
-                            <th>Procedencia</th>
+                            <th data-es="Procedencia" data-en="Origin">Procedencia</th>
                             <td>Inglaterra</td>
                         </tr>
                         
                         
                         <tr>
-                            <th>Fuente</th>
+                            <th data-es="Fuente" data-en="Source">Fuente</th>
                             <td>Grabados de Barney (1719) y registros de la Royal Society</td>
                         </tr>
                         
@@ -324,7 +329,7 @@
             </aside>
         </div>
 
-        <nav class="pager" aria-label="Navegación entre máquinas">
+        <nav class="pager" aria-label="Navegación entre máquinas" data-aria-es="Navegación entre máquinas" data-aria-en="Machine navigation">
             
             <a href="../savery_savery_engine/index.html" class="pager-prev">← Bomba de vapor de Savery (El amigo del minero)</a>
             
@@ -340,6 +345,7 @@
     </footer>
 
     <script src="../theme.js"></script>
+    <script src="../i18n.js"></script>
     <script src="../cad_primitives.js"></script>
     <script src="../renderers_hydraulics.js"></script>
     <script src="../renderers_pumps_steam.js"></script>

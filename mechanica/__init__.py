@@ -1,0 +1,1 @@
+"""Motor analítico de Mechanica Antiqua para cinemática, hidráulica, estática, termodinámica y unidades históricas. / Analytical engine for Mechanica Antiqua covering kinematics, hydraulics, statics, thermodynamics, and historical units."""

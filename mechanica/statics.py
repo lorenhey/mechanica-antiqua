@@ -1,6 +1,4 @@
-"""
-Statics calculations, including catenary curves for cables and bridges.
-"""
+"""Cálculos estáticos, incluyendo curvas catenarias para cables, puentes colgantes y bóvedas. / Statics calculations, including catenary curves for cables, suspension bridges, and vaults."""
 import math
 import numpy as np
 from typing import Tuple

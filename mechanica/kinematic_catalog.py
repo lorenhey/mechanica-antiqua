@@ -2,6 +2,10 @@
 Catálogo cinemático analítico completo para las 42 máquinas de Mechanica Antiqua.
 Define la síntesis de mecanismos, grados de libertad (Chebychev-Grübler-Kutzbach),
 ecuaciones de cierre vectorial / leyes físicas y parámetros dimensionales nominales (SI).
+
+Complete analytical kinematic catalog for the 42 machines in Mechanica Antiqua.
+Defines mechanism synthesis, degrees of freedom (Chebychev-Grübler-Kutzbach),
+vector loop-closure / physical governing equations, and nominal SI dimensional parameters.
 """
 
 from typing import Dict, Any

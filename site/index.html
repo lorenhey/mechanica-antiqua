@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Corpus computacional de maquinaria histórica / An expanding computational corpus of historical machinery.">
     <title>Mechanica Antiqua</title>
     <script>
     (function(){try{var s=localStorage.getItem("mechanica-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
@@ -14,41 +15,47 @@
         <a href="index.html" class="brand">Mechanica Antiqua</a>
         <div class="topbar-right">
             <nav class="nav">
-                <a href="index.html" class="active">Catálogo</a>
-                <a href="about.html">Acerca de</a>
+                <a href="index.html" class="active" data-es="Catálogo" data-en="Catalog">Catálogo</a>
+                <a href="about.html" data-es="Acerca de" data-en="About">Acerca de</a>
                 <a href="https://github.com/lorenhey/mechanica-antiqua" target="_blank" rel="noopener">GitHub</a>
             </nav>
-            <div class="theme-toggle" role="group" aria-label="Tema visual">
-                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
-                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
-                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+                <button type="button" class="lang-btn" data-lang-option="es" aria-pressed="true">ES</button>
+                <button type="button" class="lang-btn" data-lang-option="en" aria-pressed="false">EN</button>
+            </div>
+            <div class="theme-toggle" role="group" aria-label="Tema visual" data-aria-es="Tema visual" data-aria-en="Visual theme">
+                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false" data-es="Claro" data-en="Light">Claro</button>
+                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false" data-es="Oscuro" data-en="Dark">Oscuro</button>
+                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true" data-es="Sistema" data-en="System">Sistema</button>
             </div>
         </div>
     </header>
 
     <main>
-        <p class="lead">
+        <p class="lead"
+           data-es="Reconstrucción cinemática y análisis físico de 42 máquinas documentadas en tratados técnicos históricos, desde la Antigüedad hasta la Revolución Industrial temprana."
+           data-en="Kinematic reconstruction and physical analysis of 42 machines documented in historical technical treatises, from Antiquity to the early Industrial Revolution.">
             Reconstrucción cinemática y análisis físico de 42 máquinas documentadas en tratados técnicos históricos, desde la Antigüedad hasta la Revolución Industrial temprana.
         </p>
 
         <div class="toolbar">
             <div class="filters">
-                <button class="filter-btn active" data-filter="all" type="button">Todas (42)</button>
+                <button class="filter-btn active" data-filter="all" type="button" data-es="Todas (42)" data-en="All (42)">Todas (42)</button>
                 
-                <button class="filter-btn" data-filter="hidraulica" type="button">Hidráulica (11)</button>
+                <button class="filter-btn" data-filter="hidraulica" type="button" data-es="Hidráulica (11)" data-en="Hydraulics (11)">Hidráulica (11)</button>
                 
-                <button class="filter-btn" data-filter="termica" type="button">Bombas y vapor (12)</button>
+                <button class="filter-btn" data-filter="termica" type="button" data-es="Bombas y vapor (12)" data-en="Pumps & Steam (12)">Bombas y vapor (12)</button>
                 
-                <button class="filter-btn" data-filter="mecanismos" type="button">Mecanismos (14)</button>
+                <button class="filter-btn" data-filter="mecanismos" type="button" data-es="Mecanismos (14)" data-en="Mechanisms (14)">Mecanismos (14)</button>
                 
-                <button class="filter-btn" data-filter="estructuras" type="button">Estructuras y balística (5)</button>
+                <button class="filter-btn" data-filter="estructuras" type="button" data-es="Estructuras y balística (5)" data-en="Structures & Ballistics (5)">Estructuras y balística (5)</button>
                 
             </div>
             <div class="toolbar-right">
-                <input type="search" id="archive-search" class="search-input" placeholder="Buscar…" aria-label="Buscar máquina o autor">
+                <input type="search" id="archive-search" class="search-input" placeholder="Buscar…" data-placeholder-es="Buscar…" data-placeholder-en="Search…" aria-label="Buscar máquina o autor" data-aria-es="Buscar máquina o autor" data-aria-en="Search machine or author">
                 <div class="view-toggle">
-                    <button id="btn-view-list" class="vbtn active" type="button">Lista</button>
-                    <button id="btn-view-grid" class="vbtn" type="button">Galería</button>
+                    <button id="btn-view-list" class="vbtn active" type="button" data-es="Lista" data-en="List">Lista</button>
+                    <button id="btn-view-grid" class="vbtn" type="button" data-es="Galería" data-en="Gallery">Galería</button>
                 </div>
             </div>
         </div>
@@ -57,10 +64,10 @@
             <table class="catalog-table">
                 <thead>
                     <tr>
-                        <th>Año</th>
-                        <th>Máquina</th>
-                        <th>Autor / Tratado</th>
-                        <th>Área</th>
+                        <th data-es="Año" data-en="Year">Año</th>
+                        <th data-es="Máquina" data-en="Machine">Máquina</th>
+                        <th data-es="Autor / Tratado" data-en="Author / Treatise">Autor / Tratado</th>
+                        <th data-es="Área" data-en="Domain">Área</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -71,7 +78,7 @@
                         <td class="td-year">10000 a.C.</td>
                         <td class="td-name"><a href="mesoamerican_atlatl/index.html">Átlatl (Propulsor de dardos)</a></td>
                         <td class="td-author">Culturas mesoamericanas (aztecas, mayas) — <span>Hallazgos arqueológicos y códices mesoamericanos</span></td>
-                        <td class="td-cat">Estructuras y balística</td>
+                        <td class="td-cat" data-es="Estructuras y balística" data-en="Structures & Ballistics">Estructuras y balística</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -80,7 +87,7 @@
                         <td class="td-year">2000 a.C.</td>
                         <td class="td-name"><a href="african_shaduf/index.html">Shaduf (Cigoñal)</a></td>
                         <td class="td-author">Desconocido (Egipto y Nubia antiguos) — <span>Pinturas sepulcrales egipcias (ej. Tumba de Ipuy)</span></td>
-                        <td class="td-cat">Hidráulica</td>
+                        <td class="td-cat" data-es="Hidráulica" data-en="Hydraulics">Hidráulica</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -89,7 +96,7 @@
                         <td class="td-year">Antigüedad (~500 a.C.)</td>
                         <td class="td-name"><a href="indian_charkha/index.html">Rueca de hilar india (Charkha)</a></td>
                         <td class="td-author">Desconocido (Tradición textil india) — <span>Tradición artesanal milenaria</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -98,7 +105,7 @@
                         <td class="td-year">250 a.C.</td>
                         <td class="td-name"><a href="ctesibius_clepsydra/index.html">Clepsidra de flujo constante</a></td>
                         <td class="td-author">Ctesibio — <span>Pneumatica (documentado por Vitruvio)</span></td>
-                        <td class="td-cat">Hidráulica</td>
+                        <td class="td-cat" data-es="Hidráulica" data-en="Hydraulics">Hidráulica</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -107,7 +114,7 @@
                         <td class="td-year">250 a.C.</td>
                         <td class="td-name"><a href="ctesibius_pump/index.html">Bomba aspirante-impelente de Ctesibio</a></td>
                         <td class="td-author">Ctesibio — <span>Pneumatica (documentado por Vitruvio)</span></td>
-                        <td class="td-cat">Bombas y vapor</td>
+                        <td class="td-cat" data-es="Bombas y vapor" data-en="Pumps & Steam">Bombas y vapor</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -116,7 +123,7 @@
                         <td class="td-year">220 a.C.</td>
                         <td class="td-name"><a href="philo_washbasin/index.html">Lavamanos neumático de nivel constante</a></td>
                         <td class="td-author">Filón de Bizancio — <span>Pneumatica</span></td>
-                        <td class="td-cat">Hidráulica</td>
+                        <td class="td-cat" data-es="Hidráulica" data-en="Hydraulics">Hidráulica</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -125,7 +132,7 @@
                         <td class="td-year">200 a.C.</td>
                         <td class="td-name"><a href="african_saqiya/index.html">Saqiya (Rueda de cangilones)</a></td>
                         <td class="td-author">Desconocido (Tradición nilótica / helenística) — <span>Evidencia arqueológica y papiros ptolemaicos</span></td>
-                        <td class="td-cat">Hidráulica</td>
+                        <td class="td-cat" data-es="Hidráulica" data-en="Hydraulics">Hidráulica</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -134,7 +141,7 @@
                         <td class="td-year">20 a.C.</td>
                         <td class="td-name"><a href="vitruvius_archimedes_screw/index.html">Tornillo de Arquímedes</a></td>
                         <td class="td-author">Vitruvio — <span>De Architectura</span></td>
-                        <td class="td-cat">Hidráulica</td>
+                        <td class="td-cat" data-es="Hidráulica" data-en="Hydraulics">Hidráulica</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -143,7 +150,7 @@
                         <td class="td-year">20 a.C.</td>
                         <td class="td-name"><a href="vitruvius_water_wheel/index.html">Rueda hidráulica vitruviana de paletas</a></td>
                         <td class="td-author">Vitruvio — <span>De Architectura</span></td>
-                        <td class="td-cat">Hidráulica</td>
+                        <td class="td-cat" data-es="Hidráulica" data-en="Hydraulics">Hidráulica</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -152,7 +159,7 @@
                         <td class="td-year">15 a.C.</td>
                         <td class="td-name"><a href="roman_aqueduct/index.html">Sistema de acueducto romano y sifón invertido</a></td>
                         <td class="td-author">Vitruvio / Ingenieros romanos — <span>De Architectura (Libro VIII)</span></td>
-                        <td class="td-cat">Hidráulica</td>
+                        <td class="td-cat" data-es="Hidráulica" data-en="Hydraulics">Hidráulica</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -161,7 +168,7 @@
                         <td class="td-year">50 d.C.</td>
                         <td class="td-name"><a href="heron_aeolipile/index.html">Eolípila</a></td>
                         <td class="td-author">Herón de Alejandría — <span>Pneumatica</span></td>
-                        <td class="td-cat">Bombas y vapor</td>
+                        <td class="td-cat" data-es="Bombas y vapor" data-en="Pumps & Steam">Bombas y vapor</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -170,7 +177,7 @@
                         <td class="td-year">c. 200 d.C.</td>
                         <td class="td-name"><a href="chinese_repeating_crossbow/index.html">Ballesta de repetición (Zhuge Nu)</a></td>
                         <td class="td-author">Desconocido (atribuido a Zhuge Liang) — <span>Crónicas de los Tres Reinos y tratados militares Ming</span></td>
-                        <td class="td-cat">Estructuras y balística</td>
+                        <td class="td-cat" data-es="Estructuras y balística" data-en="Structures & Ballistics">Estructuras y balística</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -179,7 +186,7 @@
                         <td class="td-year">255 d.C.</td>
                         <td class="td-name"><a href="chinese_south_pointing_chariot/index.html">Carro apuntador hacia el sur (Zhinanche)</a></td>
                         <td class="td-author">Ma Jun (Tres Reinos) / Yan Su (Dinastía Song) — <span>Song Shi (Historia de la dinastía Song)</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -188,7 +195,7 @@
                         <td class="td-year">850</td>
                         <td class="td-name"><a href="banu_musa_alternating_fountain/index.html">Fuente de chorro alternante</a></td>
                         <td class="td-author">Hermanos Banū Mūsā — <span>Kitāb al-Ḥiyal (El libro de los mecanismos ingeniosos)</span></td>
-                        <td class="td-cat">Hidráulica</td>
+                        <td class="td-cat" data-es="Hidráulica" data-en="Hydraulics">Hidráulica</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -197,7 +204,7 @@
                         <td class="td-year">850</td>
                         <td class="td-name"><a href="banu_musa_automatic_flute/index.html">Flautista autómata programable</a></td>
                         <td class="td-author">Hermanos Banū Mūsā — <span>Kitāb al-Ḥiyal (El libro de los mecanismos ingeniosos)</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -206,7 +213,7 @@
                         <td class="td-year">1092</td>
                         <td class="td-name"><a href="chinese_su_song_clock/index.html">Torre del reloj astronómico de Su Song</a></td>
                         <td class="td-author">Su Song — <span>Xin Yi Xiang Fa Yao</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -215,7 +222,7 @@
                         <td class="td-year">c. 1150-1500</td>
                         <td class="td-name"><a href="gothic_cathedral/index.html">Estructura estática de la catedral gótica</a></td>
                         <td class="td-author">Villard de Honnecourt / Maestros canteros medievales — <span>Livre de portraiture</span></td>
-                        <td class="td-cat">Estructuras y balística</td>
+                        <td class="td-cat" data-es="Estructuras y balística" data-en="Structures & Ballistics">Estructuras y balística</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -224,7 +231,7 @@
                         <td class="td-year">1206</td>
                         <td class="td-name"><a href="al_jazari_elephant_clock/index.html">Reloj del elefante</a></td>
                         <td class="td-author">Ismail al-Jazari — <span>Kitāb fī maʿrifat al-ḥiyal al-handasiyya</span></td>
-                        <td class="td-cat">Hidráulica</td>
+                        <td class="td-cat" data-es="Hidráulica" data-en="Hydraulics">Hidráulica</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -233,7 +240,7 @@
                         <td class="td-year">1206</td>
                         <td class="td-name"><a href="al_jazari_suction_pump/index.html">Bomba de pistón bicilíndrica</a></td>
                         <td class="td-author">Ismail al-Jazari — <span>Kitāb fī maʿrifat al-ḥiyal al-handasiyya</span></td>
-                        <td class="td-cat">Bombas y vapor</td>
+                        <td class="td-cat" data-es="Bombas y vapor" data-en="Pumps & Steam">Bombas y vapor</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -242,7 +249,7 @@
                         <td class="td-year">1230</td>
                         <td class="td-name"><a href="villard_sawmill/index.html">Aserradero hidráulico con retorno elástico</a></td>
                         <td class="td-author">Villard de Honnecourt — <span>Carnet de Villard de Honnecourt</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -251,7 +258,7 @@
                         <td class="td-year">c. 1450 d.C.</td>
                         <td class="td-name"><a href="inca_huayra_furnace/index.html">Horno de fundición eólico Huayra</a></td>
                         <td class="td-author">Metalúrgicos andinos (Cultura Inca) — <span>Tradición metalúrgica andina prehispánica</span></td>
-                        <td class="td-cat">Bombas y vapor</td>
+                        <td class="td-cat" data-es="Bombas y vapor" data-en="Pumps & Steam">Bombas y vapor</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -260,7 +267,7 @@
                         <td class="td-year">c. 1450 d.C.</td>
                         <td class="td-name"><a href="inca_quipu_memory/index.html">Matriz mnemotécnica de Quipu</a></td>
                         <td class="td-author">Quipucamayoc (Contadores del Tahuantinsuyo) — <span>Sistema de registro y administración inca</span></td>
-                        <td class="td-cat">Estructuras y balística</td>
+                        <td class="td-cat" data-es="Estructuras y balística" data-en="Structures & Ballistics">Estructuras y balística</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -269,7 +276,7 @@
                         <td class="td-year">c. 1450 d.C.</td>
                         <td class="td-name"><a href="inca_suspension_bridge/index.html">Puente colgante de Q'eswachaka</a></td>
                         <td class="td-author">Ingenieros viales incas (Qhapaq Ñan) — <span>Ingeniería vial andina (Red del Camino del Inca)</span></td>
-                        <td class="td-cat">Estructuras y balística</td>
+                        <td class="td-cat" data-es="Estructuras y balística" data-en="Structures & Ballistics">Estructuras y balística</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -278,7 +285,7 @@
                         <td class="td-year">1480</td>
                         <td class="td-name"><a href="martini_hydraulic_sawmill/index.html">Aserradero hidráulico con biela-manivela</a></td>
                         <td class="td-author">Francesco di Giorgio Martini — <span>Trattato di architettura, ingegneria e arte militare</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -287,7 +294,7 @@
                         <td class="td-year">1480</td>
                         <td class="td-name"><a href="martini_piston_pump/index.html">Bomba aspirante-impelente con balancín</a></td>
                         <td class="td-author">Francesco di Giorgio Martini — <span>Trattato di architettura, ingegneria e arte militare</span></td>
-                        <td class="td-cat">Bombas y vapor</td>
+                        <td class="td-cat" data-es="Bombas y vapor" data-en="Pumps & Steam">Bombas y vapor</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -296,7 +303,7 @@
                         <td class="td-year">1493</td>
                         <td class="td-name"><a href="leonardo_cage_bearing/index.html">Cojinete axial de bolas con jaula de retención</a></td>
                         <td class="td-author">Leonardo da Vinci — <span>Códice Madrid I</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -305,7 +312,7 @@
                         <td class="td-year">1493</td>
                         <td class="td-name"><a href="leonardo_globoidal_gear/index.html">Engranaje helicoidal globoidal (Tornillo envolvente)</a></td>
                         <td class="td-author">Leonardo da Vinci — <span>Códice Madrid I</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -314,7 +321,7 @@
                         <td class="td-year">1556</td>
                         <td class="td-name"><a href="agricola_chain_pump/index.html">Bomba de cadena y rosario</a></td>
                         <td class="td-author">Georgius Agricola — <span>De re metallica</span></td>
-                        <td class="td-cat">Hidráulica</td>
+                        <td class="td-cat" data-es="Hidráulica" data-en="Hydraulics">Hidráulica</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -323,7 +330,7 @@
                         <td class="td-year">1556</td>
                         <td class="td-name"><a href="agricola_reversible_hoist/index.html">Malacate hidráulico reversible</a></td>
                         <td class="td-author">Georgius Agricola — <span>De re metallica</span></td>
-                        <td class="td-cat">Hidráulica</td>
+                        <td class="td-cat" data-es="Hidráulica" data-en="Hydraulics">Hidráulica</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -332,7 +339,7 @@
                         <td class="td-year">1556</td>
                         <td class="td-name"><a href="agricola_stamp_mill/index.html">Molino de martillos pisones (Bocarte)</a></td>
                         <td class="td-author">Georgius Agricola — <span>De re metallica</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -341,7 +348,7 @@
                         <td class="td-year">1556</td>
                         <td class="td-name"><a href="agricola_suction_pump/index.html">Bomba de succión minera</a></td>
                         <td class="td-author">Georgius Agricola — <span>De re metallica</span></td>
-                        <td class="td-cat">Bombas y vapor</td>
+                        <td class="td-cat" data-es="Bombas y vapor" data-en="Pumps & Steam">Bombas y vapor</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -350,7 +357,7 @@
                         <td class="td-year">1556</td>
                         <td class="td-name"><a href="agricola_ventilation_fan/index.html">Ventilador centrífugo minero</a></td>
                         <td class="td-author">Georgius Agricola — <span>De re metallica</span></td>
-                        <td class="td-cat">Bombas y vapor</td>
+                        <td class="td-cat" data-es="Bombas y vapor" data-en="Pumps & Steam">Bombas y vapor</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -359,7 +366,7 @@
                         <td class="td-year">1578</td>
                         <td class="td-name"><a href="besson_screw_lathe/index.html">Torno de roscar con husillo patrón</a></td>
                         <td class="td-author">Jacques Besson — <span>Theatrum Instrumentorum et Machinarum</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -368,7 +375,7 @@
                         <td class="td-year">1588</td>
                         <td class="td-name"><a href="ramelli_book_wheel/index.html">Rueda de lectura de Ramelli</a></td>
                         <td class="td-author">Agostino Ramelli — <span>Le diverse et artificiose machine</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -377,7 +384,7 @@
                         <td class="td-year">1588</td>
                         <td class="td-name"><a href="ramelli_rotary_pump/index.html">Bomba rotativa de paletas deslizantes</a></td>
                         <td class="td-author">Agostino Ramelli — <span>Le diverse et artificiose machine</span></td>
-                        <td class="td-cat">Bombas y vapor</td>
+                        <td class="td-cat" data-es="Bombas y vapor" data-en="Pumps & Steam">Bombas y vapor</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -386,7 +393,7 @@
                         <td class="td-year">1607</td>
                         <td class="td-name"><a href="zonca_paper_mill/index.html">Molino papelero de mazos batidores</a></td>
                         <td class="td-author">Vittorio Zonca — <span>Novo Teatro di Machine et Edificii</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -395,7 +402,7 @@
                         <td class="td-year">1607</td>
                         <td class="td-name"><a href="zonca_stamping_mill/index.html">Molino de batanado textil y trituración</a></td>
                         <td class="td-author">Vittorio Zonca — <span>Novo Teatro di Machine et Edificii</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -404,7 +411,7 @@
                         <td class="td-year">1690</td>
                         <td class="td-name"><a href="papin_papin_steam_engine/index.html">Cilindro de vapor y pistón de Papin</a></td>
                         <td class="td-author">Denis Papin — <span>Acta Eruditorum (Nova methodus)</span></td>
-                        <td class="td-cat">Bombas y vapor</td>
+                        <td class="td-cat" data-es="Bombas y vapor" data-en="Pumps & Steam">Bombas y vapor</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -413,7 +420,7 @@
                         <td class="td-year">1702</td>
                         <td class="td-name"><a href="savery_savery_engine/index.html">Bomba de vapor de Savery (El amigo del minero)</a></td>
                         <td class="td-author">Thomas Savery — <span>The Miner's Friend</span></td>
-                        <td class="td-cat">Bombas y vapor</td>
+                        <td class="td-cat" data-es="Bombas y vapor" data-en="Pumps & Steam">Bombas y vapor</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -422,7 +429,7 @@
                         <td class="td-year">1712</td>
                         <td class="td-name"><a href="newcomen_newcomen_engine/index.html">Máquina de vapor atmosférica de Newcomen</a></td>
                         <td class="td-author">Thomas Newcomen — <span>Instalaciones mineras de Dudley Castle</span></td>
-                        <td class="td-cat">Bombas y vapor</td>
+                        <td class="td-cat" data-es="Bombas y vapor" data-en="Pumps & Steam">Bombas y vapor</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -431,7 +438,7 @@
                         <td class="td-year">1724</td>
                         <td class="td-name"><a href="leupold_leupold_steam_pump/index.html">Máquina de vapor de alta presión de Leupold</a></td>
                         <td class="td-author">Jacob Leupold — <span>Theatrum Machinarum Generale</span></td>
-                        <td class="td-cat">Bombas y vapor</td>
+                        <td class="td-cat" data-es="Bombas y vapor" data-en="Pumps & Steam">Bombas y vapor</td>
                     </tr>
                 
                     <tr class="cat-item"
@@ -440,7 +447,7 @@
                         <td class="td-year">1796</td>
                         <td class="td-name"><a href="japanese_karakuri_doll/index.html">Autómata servidor de té (Chahakobi Ningyō)</a></td>
                         <td class="td-author">Hosokawa Hanzō — <span>Karakuri Zui (Ilustración de máquinas ingeniosas)</span></td>
-                        <td class="td-cat">Mecanismos</td>
+                        <td class="td-cat" data-es="Mecanismos" data-en="Mechanisms">Mecanismos</td>
                     </tr>
                 
                 </tbody>
@@ -1087,6 +1094,7 @@
     </footer>
 
     <script src="theme.js"></script>
+    <script src="i18n.js"></script>
     <script>
     (function() {
         const btns = document.querySelectorAll('.filter-btn');

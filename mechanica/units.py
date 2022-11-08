@@ -1,3 +1,5 @@
+"""Conversión de unidades históricas pre-métricas al Sistema Internacional (SI) con propagación de intervalos de tolerancia. / Conversion of pre-metric historical units to SI with tolerance-interval propagation."""
+
 import math
 from dataclasses import dataclass
 from typing import Optional, Tuple

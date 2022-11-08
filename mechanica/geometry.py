@@ -1,3 +1,5 @@
+"""Primitivas geométricas y generación de lienzos SVG para reconstrucciones técnicas 2D. / Geometric primitives and SVG canvas generation for 2D technical reconstructions."""
+
 import math
 import numpy as np
 import matplotlib.pyplot as plt

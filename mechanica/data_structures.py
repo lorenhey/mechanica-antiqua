@@ -1,3 +1,5 @@
+"""Estructuras de datos históricas, incluyendo representación numérica posicional de quipus incaicos. / Historical data structures, including positional numerical representation of Inca quipus."""
+
 class QuipuString:
     def __init__(self, value, color="natural"):
         self.value = value

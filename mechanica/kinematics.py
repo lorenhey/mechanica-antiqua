@@ -1,3 +1,5 @@
+"""Cálculos cinemáticos analíticos para mecanismos históricos (trenes epicicloidales, biela-manivela, yugo escocés, levas y balancines). / Analytical kinematic calculations for historical mechanisms (epicyclic trains, crank-slider, scotch yoke, cams, and beam engines)."""
+
 import math
 from typing import Tuple, Dict, Any
 

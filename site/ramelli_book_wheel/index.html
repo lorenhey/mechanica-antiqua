@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rueda de lectura de Ramelli — Corpus computacional de maquinaria histórica / Computational corpus of historical machinery.">
     <title>Rueda de lectura de Ramelli — Mechanica Antiqua</title>
     <script>
     (function(){try{var s=localStorage.getItem("mechanica-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
@@ -14,14 +15,18 @@
         <a href="../index.html" class="brand">Mechanica Antiqua</a>
         <div class="topbar-right">
             <nav class="nav">
-                <a href="../index.html">Catálogo</a>
-                <a href="../about.html">Acerca de</a>
+                <a href="../index.html" data-es="Catálogo" data-en="Catalog">Catálogo</a>
+                <a href="../about.html" data-es="Acerca de" data-en="About">Acerca de</a>
                 <a href="https://github.com/lorenhey/mechanica-antiqua" target="_blank" rel="noopener">GitHub</a>
             </nav>
-            <div class="theme-toggle" role="group" aria-label="Tema visual">
-                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
-                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
-                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+                <button type="button" class="lang-btn" data-lang-option="es" aria-pressed="true">ES</button>
+                <button type="button" class="lang-btn" data-lang-option="en" aria-pressed="false">EN</button>
+            </div>
+            <div class="theme-toggle" role="group" aria-label="Tema visual" data-aria-es="Tema visual" data-aria-en="Visual theme">
+                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false" data-es="Claro" data-en="Light">Claro</button>
+                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false" data-es="Oscuro" data-en="Dark">Oscuro</button>
+                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true" data-es="Sistema" data-en="System">Sistema</button>
             </div>
         </div>
     </header>
@@ -35,7 +40,7 @@
         </div>
 
         
-        <section class="sim-stage" aria-label="Simulación cinemática interactiva">
+        <section class="sim-stage" aria-label="Simulación cinemática interactiva" data-aria-es="Simulación cinemática interactiva" data-aria-en="Interactive kinematic simulation">
             <div id="kinematic-workbench"
                  class="kinematic-workbench"
                  data-machine-id="ramelli_book_wheel"
@@ -248,17 +253,17 @@
 
         <div class="detail-grid">
             <article class="detail-prose">
-                <h2>Funcionamiento</h2>
+                <h2 data-es="Funcionamiento" data-en="Operation">Funcionamiento</h2>
                 <p>La famosa rueda de lectura de Ramelli permite al erudito mantener múltiples libros abiertos simultáneamente. A diferencia de una rueda de la fortuna simple, utiliza un tren de engranajes epicicloidal oculto para garantizar que los atriles se mantengan estrictamente horizontales independientemente de la rotación del tambor principal.</p>
 
-                <h2>Documentación y viabilidad</h2>
+                <h2 data-es="Documentación y viabilidad" data-en="Documentation &amp; Feasibility">Documentación y viabilidad</h2>
                 <p>Alta en el tren epicicloidal, inferida en cotas exactas.</p>
                 
                 <p>Sí, existen reconstrucciones funcionales en bibliotecas históricas europeas.</p>
                 
 
                 
-                <h2>Análisis cinemático</h2>
+                <h2 data-es="Análisis cinemático" data-en="Kinematic Analysis">Análisis cinemático</h2>
                 <p><strong>Rueda de Lectura con Tren Epicicloidal Planetario.</strong> Tren de engranajes planetarios con relación unitaria inversora (i = -1). Bancada con sol central fijo (Z₁), portador (tambor giratorio), engranajes intermedios (Z₂) y 8 atriles (Z₃ = Z₁).</p>
                 
                 <p class="math-line">
@@ -284,13 +289,13 @@
                     <tbody>
                         
                         <tr>
-                            <th>Procedencia</th>
+                            <th data-es="Procedencia" data-en="Origin">Procedencia</th>
                             <td>Italia / Francia</td>
                         </tr>
                         
                         
                         <tr>
-                            <th>Fuente</th>
+                            <th data-es="Fuente" data-en="Source">Fuente</th>
                             <td>Figura 188</td>
                         </tr>
                         
@@ -327,7 +332,7 @@
             </aside>
         </div>
 
-        <nav class="pager" aria-label="Navegación entre máquinas">
+        <nav class="pager" aria-label="Navegación entre máquinas" data-aria-es="Navegación entre máquinas" data-aria-en="Machine navigation">
             
             <a href="../besson_screw_lathe/index.html" class="pager-prev">← Torno de roscar con husillo patrón</a>
             
@@ -343,6 +348,7 @@
     </footer>
 
     <script src="../theme.js"></script>
+    <script src="../i18n.js"></script>
     <script src="../cad_primitives.js"></script>
     <script src="../renderers_hydraulics.js"></script>
     <script src="../renderers_pumps_steam.js"></script>

@@ -1,18 +1,6 @@
 cff-version: 1.2.0
-message: "Si utilizás este proyecto en tu investigación histórica o de ingeniería, podés citarlo como se indica a continuación."
-title: "Mechanica Antiqua: An Expanding Computational Corpus of Historical Machinery"
-abstract: "Historical machines reconstructed with modern engineering."
+message: "Para citar este repositorio, usar los metadatos siguientes. / If you use this repository, please cite it using the metadata below."
+title: "Mechanica Antiqua"
+abstract: "Modelos analíticos en Python para cinemática, hidráulica, estática y termodinámica de máquinas históricas. / Analytical Python models for kinematics, hydraulics, statics, and thermodynamics of historical machines."
 authors:
-  - family-names: "Perez"
-    given-names: "Lorenzo"
-version: 1.0.0
-date-released: "2022-10-17"
-license: "CC0-1.0"
-repository-code: "https://github.com/lorenhey/mechanica-antiqua"
-url: "https://lorenhey.github.io/mechanica-antiqua/"
-keywords:
-  - history of technology
-  - mechanical engineering
-  - kinematics
-  - public domain
-  - archaeology
+  - name: "mechanica-antiqua contributors"

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Molino de martillos pisones (Bocarte) — Corpus computacional de maquinaria histórica / Computational corpus of historical machinery.">
     <title>Molino de martillos pisones (Bocarte) — Mechanica Antiqua</title>
     <script>
     (function(){try{var s=localStorage.getItem("mechanica-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
@@ -14,14 +15,18 @@
         <a href="../index.html" class="brand">Mechanica Antiqua</a>
         <div class="topbar-right">
             <nav class="nav">
-                <a href="../index.html">Catálogo</a>
-                <a href="../about.html">Acerca de</a>
+                <a href="../index.html" data-es="Catálogo" data-en="Catalog">Catálogo</a>
+                <a href="../about.html" data-es="Acerca de" data-en="About">Acerca de</a>
                 <a href="https://github.com/lorenhey/mechanica-antiqua" target="_blank" rel="noopener">GitHub</a>
             </nav>
-            <div class="theme-toggle" role="group" aria-label="Tema visual">
-                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
-                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
-                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+                <button type="button" class="lang-btn" data-lang-option="es" aria-pressed="true">ES</button>
+                <button type="button" class="lang-btn" data-lang-option="en" aria-pressed="false">EN</button>
+            </div>
+            <div class="theme-toggle" role="group" aria-label="Tema visual" data-aria-es="Tema visual" data-aria-en="Visual theme">
+                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false" data-es="Claro" data-en="Light">Claro</button>
+                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false" data-es="Oscuro" data-en="Dark">Oscuro</button>
+                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true" data-es="Sistema" data-en="System">Sistema</button>
             </div>
         </div>
     </header>
@@ -35,7 +40,7 @@
         </div>
 
         
-        <section class="sim-stage" aria-label="Simulación cinemática interactiva">
+        <section class="sim-stage" aria-label="Simulación cinemática interactiva" data-aria-es="Simulación cinemática interactiva" data-aria-en="Interactive kinematic simulation">
             <div id="kinematic-workbench"
                  class="kinematic-workbench"
                  data-machine-id="agricola_stamp_mill"
@@ -199,17 +204,17 @@
 
         <div class="detail-grid">
             <article class="detail-prose">
-                <h2>Funcionamiento</h2>
+                <h2 data-es="Funcionamiento" data-en="Operation">Funcionamiento</h2>
                 <p>Molino hidráulico de trituración para minerales metalíferos. Un árbol de levas accionado por una rueda hidráulica eleva y deja caer sucesivamente una batería de pisones o mazas de madera con puntas de hierro forjado, pulverizando el mineral sobre un mortero inferior.</p>
 
-                <h2>Documentación y viabilidad</h2>
+                <h2 data-es="Documentación y viabilidad" data-en="Documentation &amp; Feasibility">Documentación y viabilidad</h2>
                 <p>Alto: láminas técnicas minuciosas con detalles de árbol de levas y baterías de mazas.</p>
                 
                 <p>Sí, equipo clave en la preparación mecánica de menas mineras.</p>
                 
 
                 
-                <h2>Análisis cinemático</h2>
+                <h2 data-es="Análisis cinemático" data-en="Kinematic Analysis">Análisis cinemático</h2>
                 <p><strong>Bocarte de Levas Desfasadas y Pilones Gravitatorios.</strong> Tren de 3 levas radiales sobre eje motriz y seguidores traslacionales de gravedad. 5 eslabones: Bastidor, árbol de levas, 3 mazos pisones guiados verticalmente.</p>
                 
                 <p class="math-line">
@@ -235,13 +240,13 @@
                     <tbody>
                         
                         <tr>
-                            <th>Procedencia</th>
+                            <th data-es="Procedencia" data-en="Origin">Procedencia</th>
                             <td>Sajonia</td>
                         </tr>
                         
                         
                         <tr>
-                            <th>Fuente</th>
+                            <th data-es="Fuente" data-en="Source">Fuente</th>
                             <td>Libro VIII, pp. 280-286</td>
                         </tr>
                         
@@ -278,7 +283,7 @@
             </aside>
         </div>
 
-        <nav class="pager" aria-label="Navegación entre máquinas">
+        <nav class="pager" aria-label="Navegación entre máquinas" data-aria-es="Navegación entre máquinas" data-aria-en="Machine navigation">
             
             <a href="../agricola_reversible_hoist/index.html" class="pager-prev">← Malacate hidráulico reversible</a>
             
@@ -294,6 +299,7 @@
     </footer>
 
     <script src="../theme.js"></script>
+    <script src="../i18n.js"></script>
     <script src="../cad_primitives.js"></script>
     <script src="../renderers_hydraulics.js"></script>
     <script src="../renderers_pumps_steam.js"></script>

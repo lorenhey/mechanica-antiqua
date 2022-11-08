@@ -1,6 +1,6 @@
 /**
- * Mechanica Antiqua — Selector de tema visual (Claro / Oscuro / Sistema).
- * Predeterminado: Sistema (sigue prefers-color-scheme del sistema operativo).
+ * Mechanica Antiqua — Selector de tema visual (Claro / Oscuro / Sistema) / Visual theme switcher (Light / Dark / System).
+ * Predeterminado / Default: Sistema / System (prefers-color-scheme).
  */
 (function () {
     'use strict';

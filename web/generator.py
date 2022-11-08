@@ -1,3 +1,5 @@
+"""Generador estático local de fichas HTML para Mechanica Antiqua / Local static HTML site generator for Mechanica Antiqua."""
+
 import os
 import re
 import yaml
@@ -16,7 +18,9 @@ from mechanica.kinematic_catalog import get_kinematic_data
 DOMAIN_CATEGORIES = {
     "hidraulica": {
         "label": "Hidráulica y Elevación",
+        "label_en": "Hydraulics & Lifting",
         "short_label": "Hidráulica",
+        "short_label_en": "Hydraulics",
         "ids": {
             "vitruvius_archimedes_screw", "agricola_chain_pump", "african_saqiya",
             "vitruvius_water_wheel", "agricola_reversible_hoist", "african_shaduf",
@@ -26,7 +30,9 @@ DOMAIN_CATEGORIES = {
     },
     "termica": {
         "label": "Bombas, Vapor y Fluidos",
+        "label_en": "Pumps, Steam & Fluids",
         "short_label": "Bombas y vapor",
+        "short_label_en": "Pumps & Steam",
         "ids": {
             "newcomen_newcomen_engine", "papin_papin_steam_engine", "leupold_leupold_steam_pump",
             "savery_savery_engine", "heron_aeolipile", "inca_huayra_furnace",
@@ -36,7 +42,9 @@ DOMAIN_CATEGORIES = {
     },
     "mecanismos": {
         "label": "Mecanismos y Relojería",
+        "label_en": "Mechanisms & Horology",
         "short_label": "Mecanismos",
+        "short_label_en": "Mechanisms",
         "ids": {
             "martini_hydraulic_sawmill", "agricola_stamp_mill", "zonca_paper_mill",
             "zonca_stamping_mill", "villard_sawmill", "ramelli_book_wheel",
@@ -47,7 +55,9 @@ DOMAIN_CATEGORIES = {
     },
     "estructuras": {
         "label": "Estructuras y Balística",
+        "label_en": "Structures & Ballistics",
         "short_label": "Estructuras y balística",
+        "short_label_en": "Structures & Ballistics",
         "ids": {
             "mesoamerican_atlatl", "chinese_repeating_crossbow", "gothic_cathedral",
             "inca_suspension_bridge", "inca_quipu_memory"
@@ -58,11 +68,11 @@ DOMAIN_CATEGORIES = {
 def classify_category(machine_id: str):
     for slug, info in DOMAIN_CATEGORIES.items():
         if machine_id in info["ids"]:
-            return slug, info["label"], info["short_label"]
-    return "mecanismos", "Mecanismos y Relojería", "Mecanismos"
+            return slug, info["label"], info["short_label"], info["short_label_en"]
+    return "mecanismos", "Mecanismos y Relojería", "Mecanismos", "Mechanisms"
 
 def build_site():
-    print("Generando sitio Mechanica Antiqua...")
+    print("Generando sitio Mechanica Antiqua... / Building Mechanica Antiqua site...")
     
     machines_dir = os.path.join(base_dir, "machines")
     site_dir = os.path.join(base_dir, "site")
@@ -110,10 +120,11 @@ def build_site():
                     meta['visual_caption'] = meta.get('visual_caption')
                     
                     meta['kinematic'] = get_kinematic_data(folder)
-                    cat_slug, cat_label, cat_short = classify_category(folder)
+                    cat_slug, cat_label, cat_short, cat_short_en = classify_category(folder)
                     meta['category_slug'] = cat_slug
                     meta['category_label'] = cat_label
                     meta['category_short'] = cat_short
+                    meta['category_short_en'] = cat_short_en
                     
                     machines.append(meta)
                     authors[meta.get('author', 'Desconocido')].append(meta)
@@ -343,12 +354,14 @@ code {
     font-weight: 600;
 }
 
-.theme-toggle {
+.theme-toggle,
+.lang-toggle {
     display: inline-flex;
     border: 1px solid var(--border);
 }
 
-.theme-btn {
+.theme-btn,
+.lang-btn {
     background: var(--bg);
     border: none;
     padding: 0.24rem 0.58rem;
@@ -359,16 +372,19 @@ code {
     cursor: pointer;
 }
 
-.theme-btn + .theme-btn {
+.theme-btn + .theme-btn,
+.lang-btn + .lang-btn {
     border-left: 1px solid var(--border);
 }
 
-.theme-btn:hover {
+.theme-btn:hover,
+.lang-btn:hover {
     color: var(--ink);
     background: var(--surface);
 }
 
-.theme-btn[aria-pressed="true"] {
+.theme-btn[aria-pressed="true"],
+.lang-btn[aria-pressed="true"] {
     background: var(--ink);
     color: var(--bg);
     font-weight: 600;
@@ -849,7 +865,7 @@ code {
     with open(os.path.join(site_dir, "style.css"), "w", encoding="utf-8") as f:
         f.write(css_content)
         
-    print(f"Sitio generado con exito ({len(machines)} maquinas).")
+    print(f"Sitio generado con éxito ({len(machines)} máquinas). / Site generated successfully ({len(machines)} machines).")
 
 if __name__ == "__main__":
     build_site()

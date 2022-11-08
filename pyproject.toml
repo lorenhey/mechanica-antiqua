@@ -4,11 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mechanica-antiqua"
-version = "1.0.0"
-authors = [
-  { name="Mechanica Antiqua Contributors" },
-]
-description = "Historical machines reconstructed with modern engineering."
+version = "2.0.2"
+description = "Modelos analíticos de maquinaria histórica con ingeniería moderna. / Historical machines reconstructed with modern engineering."
 readme = "README.md"
 license = { text = "CC0-1.0" }
 requires-python = ">=3.9"

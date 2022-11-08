@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acerca de — Mechanica Antiqua</title>
+    <meta name="description" content="Acerca de Mechanica Antiqua / About Mechanica Antiqua — Corpus computacional de maquinaria histórica.">
+    <title>Acerca de / About — Mechanica Antiqua</title>
     <script>
     (function(){try{var s=localStorage.getItem("mechanica-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
     </script>
@@ -14,14 +15,18 @@
         <a href="index.html" class="brand">Mechanica Antiqua</a>
         <div class="topbar-right">
             <nav class="nav">
-                <a href="index.html">Catálogo</a>
-                <a href="about.html" class="active">Acerca de</a>
+                <a href="index.html" data-es="Catálogo" data-en="Catalog">Catálogo</a>
+                <a href="about.html" class="active" data-es="Acerca de" data-en="About">Acerca de</a>
                 <a href="https://github.com/lorenhey/mechanica-antiqua" target="_blank" rel="noopener">GitHub</a>
             </nav>
-            <div class="theme-toggle" role="group" aria-label="Tema visual">
-                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
-                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
-                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+                <button type="button" class="lang-btn" data-lang-option="es" aria-pressed="true">ES</button>
+                <button type="button" class="lang-btn" data-lang-option="en" aria-pressed="false">EN</button>
+            </div>
+            <div class="theme-toggle" role="group" aria-label="Tema visual" data-aria-es="Tema visual" data-aria-en="Visual theme">
+                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false" data-es="Claro" data-en="Light">Claro</button>
+                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false" data-es="Oscuro" data-en="Dark">Oscuro</button>
+                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true" data-es="Sistema" data-en="System">Sistema</button>
             </div>
         </div>
     </header>
@@ -120,5 +125,6 @@
         <span>Mechanica Antiqua · CC0 1.0</span>
     </footer>
     <script src="theme.js"></script>
+    <script src="i18n.js"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Corpus computacional de maquinaria histórica / An expanding computational corpus of historical machinery.">
     <title>Mechanica Antiqua</title>
     <script>
     (function(){try{var s=localStorage.getItem("mechanica-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
@@ -14,35 +15,41 @@
         <a href="index.html" class="brand">Mechanica Antiqua</a>
         <div class="topbar-right">
             <nav class="nav">
-                <a href="index.html" class="active">Catálogo</a>
-                <a href="about.html">Acerca de</a>
+                <a href="index.html" class="active" data-es="Catálogo" data-en="Catalog">Catálogo</a>
+                <a href="about.html" data-es="Acerca de" data-en="About">Acerca de</a>
                 <a href="https://github.com/lorenhey/mechanica-antiqua" target="_blank" rel="noopener">GitHub</a>
             </nav>
-            <div class="theme-toggle" role="group" aria-label="Tema visual">
-                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
-                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
-                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+                <button type="button" class="lang-btn" data-lang-option="es" aria-pressed="true">ES</button>
+                <button type="button" class="lang-btn" data-lang-option="en" aria-pressed="false">EN</button>
+            </div>
+            <div class="theme-toggle" role="group" aria-label="Tema visual" data-aria-es="Tema visual" data-aria-en="Visual theme">
+                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false" data-es="Claro" data-en="Light">Claro</button>
+                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false" data-es="Oscuro" data-en="Dark">Oscuro</button>
+                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true" data-es="Sistema" data-en="System">Sistema</button>
             </div>
         </div>
     </header>
 
     <main>
-        <p class="lead">
+        <p class="lead"
+           data-es="Reconstrucción cinemática y análisis físico de {{ total }} máquinas documentadas en tratados técnicos históricos, desde la Antigüedad hasta la Revolución Industrial temprana."
+           data-en="Kinematic reconstruction and physical analysis of {{ total }} machines documented in historical technical treatises, from Antiquity to the early Industrial Revolution.">
             Reconstrucción cinemática y análisis físico de {{ total }} máquinas documentadas en tratados técnicos históricos, desde la Antigüedad hasta la Revolución Industrial temprana.
         </p>
 
         <div class="toolbar">
             <div class="filters">
-                <button class="filter-btn active" data-filter="all" type="button">Todas ({{ total }})</button>
+                <button class="filter-btn active" data-filter="all" type="button" data-es="Todas ({{ total }})" data-en="All ({{ total }})">Todas ({{ total }})</button>
                 {% for slug, info in categories.items() %}
-                <button class="filter-btn" data-filter="{{ slug }}" type="button">{{ info.short_label }} ({{ cat_counts[slug] }})</button>
+                <button class="filter-btn" data-filter="{{ slug }}" type="button" data-es="{{ info.short_label }} ({{ cat_counts[slug] }})" data-en="{{ info.short_label_en }} ({{ cat_counts[slug] }})">{{ info.short_label }} ({{ cat_counts[slug] }})</button>
                 {% endfor %}
             </div>
             <div class="toolbar-right">
-                <input type="search" id="archive-search" class="search-input" placeholder="Buscar…" aria-label="Buscar máquina o autor">
+                <input type="search" id="archive-search" class="search-input" placeholder="Buscar…" data-placeholder-es="Buscar…" data-placeholder-en="Search…" aria-label="Buscar máquina o autor" data-aria-es="Buscar máquina o autor" data-aria-en="Search machine or author">
                 <div class="view-toggle">
-                    <button id="btn-view-list" class="vbtn active" type="button">Lista</button>
-                    <button id="btn-view-grid" class="vbtn" type="button">Galería</button>
+                    <button id="btn-view-list" class="vbtn active" type="button" data-es="Lista" data-en="List">Lista</button>
+                    <button id="btn-view-grid" class="vbtn" type="button" data-es="Galería" data-en="Gallery">Galería</button>
                 </div>
             </div>
         </div>
@@ -51,10 +58,10 @@
             <table class="catalog-table">
                 <thead>
                     <tr>
-                        <th>Año</th>
-                        <th>Máquina</th>
-                        <th>Autor / Tratado</th>
-                        <th>Área</th>
+                        <th data-es="Año" data-en="Year">Año</th>
+                        <th data-es="Máquina" data-en="Machine">Máquina</th>
+                        <th data-es="Autor / Tratado" data-en="Author / Treatise">Autor / Tratado</th>
+                        <th data-es="Área" data-en="Domain">Área</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -65,7 +72,7 @@
                         <td class="td-year">{{ m.display_year }}</td>
                         <td class="td-name"><a href="{{ m.id }}/index.html">{{ m.name }}</a></td>
                         <td class="td-author">{{ m.author }}{% if m.work and m.work != 'N/A' %} — <span>{{ m.work }}</span>{% endif %}</td>
-                        <td class="td-cat">{{ m.category_short }}</td>
+                        <td class="td-cat" data-es="{{ m.category_short }}" data-en="{{ m.category_short_en }}">{{ m.category_short }}</td>
                     </tr>
                 {% endfor %}
                 </tbody>
@@ -99,6 +106,7 @@
     </footer>
 
     <script src="theme.js"></script>
+    <script src="i18n.js"></script>
     <script>
     (function() {
         const btns = document.querySelectorAll('.filter-btn');

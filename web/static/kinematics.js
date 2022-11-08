@@ -1,5 +1,5 @@
 /**
- * Mechanica Antiqua - Motor Cinemático Interactivo (Canvas 2D HiDPI)
+ * Mechanica Antiqua - Motor Cinemático Interactivo / Interactive Kinematic Engine (Canvas 2D HiDPI)
  */
 
 (function() {
@@ -33,6 +33,8 @@
 
             this.update();
             window.addEventListener('mechanica-theme-change', () => this.update());
+            window.addEventListener('mechanica-lang-change', () => this.syncLang());
+            this.syncLang();
             this.animate = this.animate.bind(this);
             requestAnimationFrame(this.animate);
         }
@@ -104,15 +106,18 @@
             this.btnToggleView = bar.querySelector('#kc-toggle-view');
             this.btnTogglePlot = bar.querySelector('#kc-toggle-plot');
 
+            this.btnStepPrev = bar.querySelector('#kc-step-prev');
+            this.btnStepNext = bar.querySelector('#kc-step-next');
+
             const pause = () => {
                 this.isPlaying = false;
-                this.btnPlayPause.textContent = 'Reproducir';
+                this.syncLang();
                 this.btnPlayPause.classList.remove('sim-btn-active');
             };
 
             this.btnPlayPause.addEventListener('click', () => {
                 this.isPlaying = !this.isPlaying;
-                this.btnPlayPause.textContent = this.isPlaying ? 'Pausar' : 'Reproducir';
+                this.syncLang();
                 this.btnPlayPause.classList.toggle('sim-btn-active', this.isPlaying);
             });
 
@@ -159,9 +164,9 @@
             plotWrapper.className = 'sim-plot-wrap is-hidden';
             plotWrapper.innerHTML = `
                 <div class="sim-plot-legend">
-                    <span><i style="background:var(--plot-disp)"></i> Posición</span>
-                    <span><i style="background:var(--plot-vel)"></i> Velocidad</span>
-                    <span><i style="background:var(--plot-acc)"></i> Aceleración</span>
+                    <span><i style="background:var(--plot-disp)"></i> <span id="kc-leg-disp">Posición</span></span>
+                    <span><i style="background:var(--plot-vel)"></i> <span id="kc-leg-vel">Velocidad</span></span>
+                    <span><i style="background:var(--plot-acc)"></i> <span id="kc-leg-acc">Aceleración</span></span>
                 </div>
                 <svg id="kc-cycle-plot" viewBox="0 0 720 150" preserveAspectRatio="none" class="sim-plot-svg">
                     <line x1="50" y1="75" x2="690" y2="75" stroke="var(--plot-axis)" stroke-width="1"/>
@@ -184,6 +189,37 @@
             this.plotCursor = plotWrapper.querySelector('#kc-plot-cursor');
             this.plotPoint = plotWrapper.querySelector('#kc-plot-cursor-point');
             this.generatePlotCurves(plotWrapper);
+        }
+
+        syncLang() {
+            const lang = (window.MechanicaLang && window.MechanicaLang.getLang) ? window.MechanicaLang.getLang() : 'es';
+            const en = (lang === 'en');
+            if (this.btnPlayPause) {
+                this.btnPlayPause.textContent = this.isPlaying ? (en ? 'Pause' : 'Pausar') : (en ? 'Play' : 'Reproducir');
+            }
+            if (this.btnStepPrev) {
+                this.btnStepPrev.title = en ? 'Step back 15°' : 'Retroceder 15°';
+            }
+            if (this.btnStepNext) {
+                this.btnStepNext.title = en ? 'Step forward 15°' : 'Avanzar 15°';
+            }
+            if (this.sliderAngle) {
+                this.sliderAngle.setAttribute('aria-label', en ? 'Mechanism phase or angle' : 'Fase o ángulo del mecanismo');
+            }
+            if (this.btnToggleView) {
+                this.btnToggleView.textContent = en ? 'Schematic' : 'Esquema';
+            }
+            if (this.btnTogglePlot) {
+                this.btnTogglePlot.textContent = en ? 'Curves' : 'Curvas';
+            }
+            if (this.plotWrapper) {
+                const lDisp = this.plotWrapper.querySelector('#kc-leg-disp');
+                const lVel = this.plotWrapper.querySelector('#kc-leg-vel');
+                const lAcc = this.plotWrapper.querySelector('#kc-leg-acc');
+                if (lDisp) lDisp.textContent = en ? 'Position' : 'Posición';
+                if (lVel) lVel.textContent = en ? 'Velocity' : 'Velocidad';
+                if (lAcc) lAcc.textContent = en ? 'Acceleration' : 'Aceleración';
+            }
         }
 
         generatePlotCurves(plotWrapper) {

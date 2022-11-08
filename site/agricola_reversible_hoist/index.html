@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Malacate hidráulico reversible — Corpus computacional de maquinaria histórica / Computational corpus of historical machinery.">
     <title>Malacate hidráulico reversible — Mechanica Antiqua</title>
     <script>
     (function(){try{var s=localStorage.getItem("mechanica-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
@@ -14,14 +15,18 @@
         <a href="../index.html" class="brand">Mechanica Antiqua</a>
         <div class="topbar-right">
             <nav class="nav">
-                <a href="../index.html">Catálogo</a>
-                <a href="../about.html">Acerca de</a>
+                <a href="../index.html" data-es="Catálogo" data-en="Catalog">Catálogo</a>
+                <a href="../about.html" data-es="Acerca de" data-en="About">Acerca de</a>
                 <a href="https://github.com/lorenhey/mechanica-antiqua" target="_blank" rel="noopener">GitHub</a>
             </nav>
-            <div class="theme-toggle" role="group" aria-label="Tema visual">
-                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
-                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
-                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+                <button type="button" class="lang-btn" data-lang-option="es" aria-pressed="true">ES</button>
+                <button type="button" class="lang-btn" data-lang-option="en" aria-pressed="false">EN</button>
+            </div>
+            <div class="theme-toggle" role="group" aria-label="Tema visual" data-aria-es="Tema visual" data-aria-en="Visual theme">
+                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false" data-es="Claro" data-en="Light">Claro</button>
+                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false" data-es="Oscuro" data-en="Dark">Oscuro</button>
+                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true" data-es="Sistema" data-en="System">Sistema</button>
             </div>
         </div>
     </header>
@@ -35,7 +40,7 @@
         </div>
 
         
-        <section class="sim-stage" aria-label="Simulación cinemática interactiva">
+        <section class="sim-stage" aria-label="Simulación cinemática interactiva" data-aria-es="Simulación cinemática interactiva" data-aria-en="Interactive kinematic simulation">
             <div id="kinematic-workbench"
                  class="kinematic-workbench"
                  data-machine-id="agricola_reversible_hoist"
@@ -156,17 +161,17 @@
 
         <div class="detail-grid">
             <article class="detail-prose">
-                <h2>Funcionamiento</h2>
+                <h2 data-es="Funcionamiento" data-en="Operation">Funcionamiento</h2>
                 <p>Máquina elevadora para pozos mineros profundos dotada de una rueda hidráulica de doble corona de álabes contrapuestos. Al alternar el flujo de agua mediante compuertas, se invierte el sentido de rotación del tambor de enrollamiento sin detener el curso del caudal motriz.</p>
 
-                <h2>Documentación y viabilidad</h2>
+                <h2 data-es="Documentación y viabilidad" data-en="Documentation &amp; Feasibility">Documentación y viabilidad</h2>
                 <p>Alto: dimensiones estructurales documentadas; detalles de válvulas de conmutación inferidos.</p>
                 
                 <p>Sí, implementada en múltiples pozos de Joachimsthal.</p>
                 
 
                 
-                <h2>Análisis cinemático</h2>
+                <h2 data-es="Análisis cinemático" data-en="Kinematic Analysis">Análisis cinemático</h2>
                 <p><strong>Malacate Hidráulico Reversible de Doble Corona.</strong> Rueda hidráulica bidireccional con compuerta selectora y freno de tambor de izado. Doble canal de alimentación, rueda doble de álabes opuestos, eje común y cable de mina.</p>
                 
                 <p class="math-line">
@@ -192,13 +197,13 @@
                     <tbody>
                         
                         <tr>
-                            <th>Procedencia</th>
+                            <th data-es="Procedencia" data-en="Origin">Procedencia</th>
                             <td>Sajonia / Bohemia</td>
                         </tr>
                         
                         
                         <tr>
-                            <th>Fuente</th>
+                            <th data-es="Fuente" data-en="Source">Fuente</th>
                             <td>Libro VI, pp. 160-165</td>
                         </tr>
                         
@@ -230,7 +235,7 @@
             </aside>
         </div>
 
-        <nav class="pager" aria-label="Navegación entre máquinas">
+        <nav class="pager" aria-label="Navegación entre máquinas" data-aria-es="Navegación entre máquinas" data-aria-en="Machine navigation">
             
             <a href="../agricola_chain_pump/index.html" class="pager-prev">← Bomba de cadena y rosario</a>
             
@@ -246,6 +251,7 @@
     </footer>
 
     <script src="../theme.js"></script>
+    <script src="../i18n.js"></script>
     <script src="../cad_primitives.js"></script>
     <script src="../renderers_hydraulics.js"></script>
     <script src="../renderers_pumps_steam.js"></script>

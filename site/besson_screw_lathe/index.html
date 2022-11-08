@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Torno de roscar con husillo patrón — Corpus computacional de maquinaria histórica / Computational corpus of historical machinery.">
     <title>Torno de roscar con husillo patrón — Mechanica Antiqua</title>
     <script>
     (function(){try{var s=localStorage.getItem("mechanica-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
@@ -14,14 +15,18 @@
         <a href="../index.html" class="brand">Mechanica Antiqua</a>
         <div class="topbar-right">
             <nav class="nav">
-                <a href="../index.html">Catálogo</a>
-                <a href="../about.html">Acerca de</a>
+                <a href="../index.html" data-es="Catálogo" data-en="Catalog">Catálogo</a>
+                <a href="../about.html" data-es="Acerca de" data-en="About">Acerca de</a>
                 <a href="https://github.com/lorenhey/mechanica-antiqua" target="_blank" rel="noopener">GitHub</a>
             </nav>
-            <div class="theme-toggle" role="group" aria-label="Tema visual">
-                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
-                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
-                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+                <button type="button" class="lang-btn" data-lang-option="es" aria-pressed="true">ES</button>
+                <button type="button" class="lang-btn" data-lang-option="en" aria-pressed="false">EN</button>
+            </div>
+            <div class="theme-toggle" role="group" aria-label="Tema visual" data-aria-es="Tema visual" data-aria-en="Visual theme">
+                <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false" data-es="Claro" data-en="Light">Claro</button>
+                <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false" data-es="Oscuro" data-en="Dark">Oscuro</button>
+                <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true" data-es="Sistema" data-en="System">Sistema</button>
             </div>
         </div>
     </header>
@@ -35,7 +40,7 @@
         </div>
 
         
-        <section class="sim-stage" aria-label="Simulación cinemática interactiva">
+        <section class="sim-stage" aria-label="Simulación cinemática interactiva" data-aria-es="Simulación cinemática interactiva" data-aria-en="Interactive kinematic simulation">
             <div id="kinematic-workbench"
                  class="kinematic-workbench"
                  data-machine-id="besson_screw_lathe"
@@ -228,17 +233,17 @@
 
         <div class="detail-grid">
             <article class="detail-prose">
-                <h2>Funcionamiento</h2>
+                <h2 data-es="Funcionamiento" data-en="Operation">Funcionamiento</h2>
                 <p>Torno pionero para el labrado cinemático y mecánico de roscas con pasos variables y precisos. Utiliza un husillo patrón y un sistema de poleas y cables que sincroniza con rigidez geométrica el avance longitudinal de la herramienta de corte con la rotación de la pieza de trabajo.</p>
 
-                <h2>Documentación y viabilidad</h2>
+                <h2 data-es="Documentación y viabilidad" data-en="Documentation &amp; Feasibility">Documentación y viabilidad</h2>
                 <p>Alto (0,90): lámina renacentista con sincronismo mecánico preciso por poleas y contrapesos.</p>
                 
                 <p>Sí, fundamental en el nacimiento de la máquina herramienta moderna.</p>
                 
 
                 
-                <h2>Análisis cinemático</h2>
+                <h2 data-es="Análisis cinemático" data-en="Kinematic Analysis">Análisis cinemático</h2>
                 <p><strong>Torno de Roscar Sincronizado con Husillo Patrón (1578).</strong> Cadena espacial R-H-P de sincronización rígida entre giro de pieza y traslación de carro. Bancada fija, husillo de pieza + husillo patrón (1:1), carro portaherramientas.</p>
                 
                 <p class="math-line">
@@ -264,13 +269,13 @@
                     <tbody>
                         
                         <tr>
-                            <th>Procedencia</th>
+                            <th data-es="Procedencia" data-en="Origin">Procedencia</th>
                             <td>Francia</td>
                         </tr>
                         
                         
                         <tr>
-                            <th>Fuente</th>
+                            <th data-es="Fuente" data-en="Source">Fuente</th>
                             <td>Lámina 9</td>
                         </tr>
                         
@@ -302,7 +307,7 @@
             </aside>
         </div>
 
-        <nav class="pager" aria-label="Navegación entre máquinas">
+        <nav class="pager" aria-label="Navegación entre máquinas" data-aria-es="Navegación entre máquinas" data-aria-en="Machine navigation">
             
             <a href="../agricola_ventilation_fan/index.html" class="pager-prev">← Ventilador centrífugo minero</a>
             
@@ -318,6 +323,7 @@
     </footer>
 
     <script src="../theme.js"></script>
+    <script src="../i18n.js"></script>
     <script src="../cad_primitives.js"></script>
     <script src="../renderers_hydraulics.js"></script>
     <script src="../renderers_pumps_steam.js"></script>

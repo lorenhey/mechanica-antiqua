@@ -1,6 +1,4 @@
-"""
-Material properties for historical reconstruction.
-"""
+"""Propiedades mecánicas de materiales históricos (maderas, fibras vegetales, metales y mampostería). / Mechanical properties of historical materials (timbers, plant fibers, metals, and masonry)."""
 
 class Material:
     def __init__(self, name, density, tensile_strength, youngs_modulus):

@@ -1,3 +1,5 @@
+"""Cálculos termodinámicos para tiro natural, hornos de viento y máquinas de vapor tempranas. / Thermodynamic calculations for natural draft, wind furnaces, and early steam engines."""
+
 import math
 
 def calculate_draft_pressure(h: float, t_in: float, t_out: float) -> float:

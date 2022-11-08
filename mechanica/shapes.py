@@ -1,3 +1,5 @@
+"""Figuras geométricas auxiliares para composición de diagramas SVG. / Auxiliary geometric shapes for SVG diagram composition."""
+
 from mechanica.geometry import SVGCanvas, Circle, Line
 
 class Rectangle:

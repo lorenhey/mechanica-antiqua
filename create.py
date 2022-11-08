@@ -1,5 +1,5 @@
 import os, subprocess
-base_dir = r"C:\Users\ar03000974\.gemini\antigravity\scratch\mechanica_antiqua"
+base_dir = os.getcwd()
 os.makedirs(base_dir, exist_ok=True)
 os.makedirs(os.path.join(base_dir, "research"), exist_ok=True)
 os.makedirs(os.path.join(base_dir, "machines"), exist_ok=True)

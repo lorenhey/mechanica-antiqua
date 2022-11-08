@@ -1,4 +1,10 @@
 [
+  "tests/test_kinematics.py::test_cam_drop",
+  "tests/test_kinematics.py::test_connecting_rod_angle",
   "tests/test_kinematics.py::test_crank_slider",
-  "tests/test_kinematics.py::test_epicyclic_train"
+  "tests/test_kinematics.py::test_crank_slider_derivatives_numeric",
+  "tests/test_kinematics.py::test_crank_slider_periodicity_and_limits",
+  "tests/test_kinematics.py::test_epicyclic_train",
+  "tests/test_kinematics.py::test_gruebler_kutzbach",
+  "tests/test_kinematics.py::test_scotch_yoke"
 ]
